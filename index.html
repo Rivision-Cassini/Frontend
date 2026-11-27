@@ -3,59 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rivision - your floodmap</title>
-    
+    <title>Satellite Map (COG)</title>
+
     <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Eigenes CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div id="info-box">Lade Satellitendaten...</div>
+    <div id="info-box">Loading…</div>
     <div id="map"></div>
 
-    <!-- 1. Leaflet JS -->
+    <!-- Bibliotheken zuerst, dann dein eigener Code -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <!-- 2. GeoRaster Parser -->
     <script src="https://unpkg.com/georaster"></script>
-    <!-- 3. GeoRaster Layer für Leaflet -->
-    <script src="https://unpkg.com/georaster-layer-for-leaflet"></script>
-
-    <script>
-        // Karte initialisieren
-        var map = L.map('map').setView([0, 0], 2);
-
-        // OpenStreetMap als Hintergrundkarte
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap contributors'
-        }).addTo(map);
-
-        // Öffentliche Test-COG-URL (Beispiel-Daten)
-        // Hinweis: CORS muss auf dem Server des COGs erlaubt sein.
-        var cogUrl = "https://oin-hotosm.s3.amazonaws.com/5abf3a54b383790006e8d2e8/0/5abf3a54b383790006e8d2e9.tif";
-
-        document.getElementById('info-box').innerText = "Lade COG-Datei...";
-
-        // GeoRaster parsen und als Layer hinzufügen
-        parseGeoraster(cogUrl).then(georaster => {
-            console.log("GeoRaster erfolgreich geladen:", georaster);
-
-            var layer = new GeoRasterLayer({
-                georaster: georaster,
-                opacity: 0.9,
-            });
-
-            layer.addTo(map);
-
-            // Automatisch auf das Satellitenbild zoomen
-            map.fitBounds(layer.getBounds());
-
-            document.getElementById('info-box').innerText = "Satellitenbild erfolgreich geladen!";
-        }).catch(error => {
-            console.error("Fehler beim Laden des COGs:", error);
-            document.getElementById('info-box').innerText = "Fehler beim Laden (siehe Konsole F12).";
-        });
-    </script>
+    <script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>

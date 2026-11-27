@@ -17,6 +17,8 @@ body {
     background: white;
     padding: 10px 15px;
     border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    font-size: 13px;
+    font-family: monospace;
+    white-space: pre-line; /* \n im Text wird zu einem Zeilenumbruch */
 }
