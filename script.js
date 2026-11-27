@@ -1,4 +1,12 @@
-const map = L.map('map').setView([0, 0], 2);
+// ---------------------------------------------------------------
+// Karte: startet direkt über dem Testbild (Sentinel-2-Kachel 36QWD, Sudan)
+// ---------------------------------------------------------------
+const START_BOUNDS = [
+    [16.18995, 32.99982], // Südwest (lat, lng)
+    [17.18498, 34.03230]  // Nordost (lat, lng)
+];
+
+const map = L.map('map').fitBounds(START_BOUNDS);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -40,13 +48,12 @@ function zeigeAusschnitt() {
 }
 
 map.on('moveend', zeigeAusschnitt);
+zeigeAusschnitt(); // sofort füllen, die Karte steht ja schon am Ziel
 
 // ---------------------------------------------------------------
 // COG laden – der Browser holt per HTTP-Range-Request nur die
 // Bildteile, die gerade sichtbar sind.
 // ---------------------------------------------------------------
-infoBox.textContent = 'Loading COG…';
-
 parseGeoraster(COG_URL)
     .then(georaster => {
         console.log('GeoRaster geladen:', georaster);
@@ -58,7 +65,6 @@ parseGeoraster(COG_URL)
         });
 
         layer.addTo(map);
-        map.fitBounds(layer.getBounds()); // löst auch 'moveend' aus → Info-Box füllt sich
     })
     .catch(err => {
         console.error('Fehler beim Laden des COGs:', err);

@@ -1,25 +1,63 @@
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Satellite Map (COG)</title>
-
+ 
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <!-- Eigenes CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <div id="info-box">Loading…</div>
-    <div id="map"></div>
-
+ 
+    <div id="app">
+ 
+        <!-- ========== Seitenleiste ========== -->
+        <aside id="sidebar">
+            <h2>Layers</h2>
+ 
+            <ul id="layer-list">
+                <!-- Platzhalter: später per JavaScript erzeugen -->
+                <li class="layer-item">
+                    <label class="layer-toggle">
+                        <input type="checkbox" checked>
+                        <span class="layer-name">Layer 1</span>
+                    </label>
+                </li>
+ 
+                <li class="layer-item">
+                    <label class="layer-toggle">
+                        <input type="checkbox">
+                        <span class="layer-name">Layer 2</span>
+                    </label>
+                </li>
+ 
+                <li class="layer-item">
+                    <label class="layer-toggle">
+                        <input type="checkbox">
+                        <span class="layer-name">Layer 3</span>
+                    </label>
+                </li>
+            </ul>
+        </aside>
+ 
+        <!-- ========== Karte ========== -->
+        <main id="map-container">
+            <div id="info-box">Loading…</div>
+            <div id="map"></div>
+        </main>
+ 
+    </div>
+ 
     <!-- Bibliotheken zuerst, dann dein eigener Code -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://unpkg.com/georaster"></script>
     <script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
     <script src="script.js"></script>
-
+ 
 </body>
 </html>
