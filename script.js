@@ -1,4 +1,13 @@
 // ---------------------------------------------------------------
+// Imports (statt <script>-Tags von unpkg)
+// ---------------------------------------------------------------
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import parseGeoraster from 'georaster';
+import GeoRasterLayer from 'georaster-layer-for-leaflet';
+import './style.css';
+
+// ---------------------------------------------------------------
 // Karte: startet direkt über dem Testbild (Sentinel-2-Kachel 36QWD, Sudan)
 // ---------------------------------------------------------------
 const START_BOUNDS = [
