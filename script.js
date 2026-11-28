@@ -86,3 +86,43 @@ parseGeoraster(COG_URL)
         console.error('Fehler beim Laden des COGs:', err);
         infoBox.textContent = 'Error loading COG (see console, F12)';
     });
+
+// ---------------------------------------------------------------
+// NEU: Button "Submit view" – schickt den sichtbaren Ausschnitt ans Backend
+// '/api' wird von Vite an dein Backend weitergeleitet (vite.config.js)
+// ---------------------------------------------------------------
+const VIEWPORT_URL = '/api/viewport';
+
+const submitBtn = document.getElementById('btn-submit-view');
+const submitStatus = document.getElementById('submit-status');
+
+submitBtn.addEventListener('click', async () => {
+    const b = map.getBounds();
+    const c = map.getCenter();
+
+    const payload = {
+        bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], // [West, Süd, Ost, Nord]
+        center: [c.lng, c.lat],                                        // [lng, lat]
+        zoom: map.getZoom()
+    };
+
+    submitBtn.disabled = true;
+    submitStatus.textContent = 'Sending…';
+
+    try {
+        const res = await fetch(VIEWPORT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        console.log('Ausschnitt gesendet:', payload);
+        submitStatus.textContent = 'View sent ✓';
+    } catch (err) {
+        console.error('Senden fehlgeschlagen:', err);
+        submitStatus.textContent = 'Error sending view (see console)';
+    } finally {
+        submitBtn.disabled = false;
+    }
+});

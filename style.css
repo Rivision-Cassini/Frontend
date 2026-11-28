@@ -20,7 +20,7 @@ body {
     padding: 16px;
     box-sizing: border-box;
     background: #000000;
-    color: #fff;                 /* NEU: weiße Schrift in der ganzen Leiste */
+    color: #fff;                 /* weiße Schrift in der ganzen Leiste */
     border-right: 1px solid #ddd;
     overflow-y: auto;
 }
@@ -60,18 +60,48 @@ body {
     border: 1px dashed #999;
     border-radius: 8px;
     background: transparent;
-    color: inherit;              /* NEU: Buttons erben die Schriftfarbe sonst nicht */
+    color: inherit;              /* Buttons erben die Schriftfarbe sonst nicht */
     font-size: 14px;
     cursor: pointer;
 }
 
 #add-layer:hover {
-    background: #1a1a1a;         /* GEÄNDERT: Schwarz auf Schwarz war nicht zu sehen */
+    background: #1a1a1a;
+}
+
+/* ---------- Button "Submit view" ---------- */
+#btn-submit-view {
+    margin-top: 16px;
+    padding: 10px;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#btn-submit-view:hover {
+    background: #1a1a1a;
+}
+
+/* während des Sendens ausgegraut */
+#btn-submit-view:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Statuszeile unter dem Button */
+#submit-status {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #aaa;
+    min-height: 1em;             /* Platz bleibt reserviert, nichts springt */
 }
 
 /* Name ganz unten links in der Leiste */
 #brand {
-    margin-top: auto;      /* schiebt den Namen ans untere Ende der Leiste */
+    margin-top: auto;            /* schiebt den Namen ans untere Ende der Leiste */
     padding-top: 12px;
     font-size: 11px;
     font-weight: 600;
@@ -82,7 +112,7 @@ body {
 /* ---------- Karte ---------- */
 #map-container {
     flex: 1;
-    position: relative; /* Bezugspunkt für die Info-Box */
+    position: relative;          /* Bezugspunkt für die Info-Box */
 }
 
 #map {
@@ -96,13 +126,13 @@ body {
     right: 10px;
     z-index: 1000;
     background: rgb(0, 0, 0);
-    color: #fff;                 /* NEU: weiße Schrift */
+    color: #fff;
     padding: 10px 15px;
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(26, 26, 26, 0.3);
     font-size: 13px;
     font-family: monospace;
-    white-space: pre-line; /* \n im Text wird zu einem Zeilenumbruch */
+    white-space: pre-line;       /* \n im Text wird zu einem Zeilenumbruch */
 }
 
 /* ---------- Leaflet: Zoom-Buttons (+/−) dunkel ---------- */
