@@ -9,11 +9,12 @@ import './style.css';
 import { initRouting, setFloodData } from './routing.js';
 
 // ---------------------------------------------------------------
-// Karte: startet direkt über dem Testbild (Sentinel-2-Kachel 36QWD, Sudan)
+// Startansicht: Rheinland-Pfalz (dort liegt auch dein Routing-Graph)
+// [Südwest], [Nordost] jeweils als [lat, lng]
 // ---------------------------------------------------------------
 const START_BOUNDS = [
-    [16.18995, 32.99982], // Südwest (lat, lng)
-    [17.18498, 34.03230]  // Nordost (lat, lng)
+    [48.96259, 6.10913],  // Südwest
+    [50.95293, 8.51374]   // Nordost
 ];
 
 const map = L.map('map').fitBounds(START_BOUNDS);
