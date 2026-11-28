@@ -91,7 +91,7 @@ parseGeoraster(COG_URL)
 // NEU: Button "Submit view" – schickt den sichtbaren Ausschnitt ans Backend
 // '/api' wird von Vite an dein Backend weitergeleitet (vite.config.js)
 // ---------------------------------------------------------------
-const VIEWPORT_URL = '/api/viewport';
+const VIEWPORT_URL = '/api/simulations';
 
 const submitBtn = document.getElementById('btn-submit-view');
 const submitStatus = document.getElementById('submit-status');
