@@ -18,8 +18,12 @@ const START_BOUNDS = [
 
 const map = L.map('map').fitBounds(START_BOUNDS);
 
+// Hintergrundkarte: OpenStreetMap, ohne API-Key.
+// Den gedämpften Look (hell/dunkel) macht ein CSS-Filter auf der Klasse "basemap"
+// (siehe style.css) – er wirkt nur auf diese Kacheln, nicht auf Flut, Routen oder COG.
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
+    className: 'basemap',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 
@@ -39,8 +43,10 @@ const infoBox = document.getElementById('info-box');
 const themeBtn = document.getElementById('theme-toggle');
 
 function zeigeTheme() {
-    const dark = document.documentElement.dataset.theme === 'dark';
-    themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.title = label;
 }
 
 themeBtn.addEventListener('click', () => {
@@ -79,12 +85,16 @@ function zeigeAusschnitt() {
     const b = map.getBounds();
     const tile = lonLatToTile(c.lng, c.lat, z);
 
+    const ns = c.lat >= 0 ? 'N' : 'S';
+    const ew = c.lng >= 0 ? 'E' : 'W';
+
+    // Kompakte Statuszeile; Tile und Ausschnitt stehen im Tooltip
     infoBox.textContent =
-        `Zoom:   ${z}\n` +
-        `Center: ${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}\n` +
-        `Tile:   ${z}/${tile.x}/${tile.y}\n` +
-        `NE:     ${b.getNorthEast().lat.toFixed(4)}, ${b.getNorthEast().lng.toFixed(4)}\n` +
-        `SW:     ${b.getSouthWest().lat.toFixed(4)}, ${b.getSouthWest().lng.toFixed(4)}`;
+        `${Math.abs(c.lat).toFixed(5)}° ${ns}   ${Math.abs(c.lng).toFixed(5)}° ${ew}   Zoom ${z}`;
+    infoBox.title =
+        `Tile ${z}/${tile.x}/${tile.y}\n` +
+        `NE ${b.getNorthEast().lat.toFixed(4)}, ${b.getNorthEast().lng.toFixed(4)}\n` +
+        `SW ${b.getSouthWest().lat.toFixed(4)}, ${b.getSouthWest().lng.toFixed(4)}`;
 }
 
 map.on('moveend', zeigeAusschnitt);
@@ -108,7 +118,7 @@ parseGeoraster(COG_URL)
     })
     .catch(err => {
         console.error('Fehler beim Laden des COGs:', err);
-        infoBox.textContent = 'Error loading COG (see console, F12)';
+        console.warn('Test-COG nicht geladen – Karte funktioniert trotzdem.');
     });
 
 // ---------------------------------------------------------------
@@ -135,6 +145,7 @@ submitBtn.addEventListener('click', async () => {
 
     submitBtn.disabled = true;
     submitStatus.textContent = 'Running simulation…';
+    submitStatus.dataset.kind = 'active';
 
     try {
         const res = await fetch(VIEWPORT_URL, {
@@ -151,10 +162,12 @@ submitBtn.addEventListener('click', async () => {
 
         const count = setFloodData(data);
         console.log('Flutdaten empfangen:', count, 'Fläche(n)', data);
-        submitStatus.textContent = `Flood data received ✓ (${count} area(s))`;
+        submitStatus.textContent = `Simulation complete. ${count} flooded area${count === 1 ? '' : 's'} on the map.`;
+        submitStatus.dataset.kind = 'ok';
     } catch (err) {
         console.error('Simulation fehlgeschlagen:', err);
-        submitStatus.textContent = `Error: ${err.message}`;
+        submitStatus.textContent = `Simulation failed: ${err.message}. Check that the backend is running.`;
+        submitStatus.dataset.kind = 'error';
     } finally {
         submitBtn.disabled = false;
     }

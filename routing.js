@@ -10,15 +10,15 @@ import L from 'leaflet';
 const ORS_URL = '/ors/v2/directions';
 
 // Gefahrenzonen aus dem Backend (darf vorerst fehlen)
-const HAZARD_URL = '/flood_extent.geojson';
+const HAZARD_URL = '/api/hazards';
 
 const COLORS = {
-    flood: '#7caeff',   // blau
+    flood: '#3b82f6',   // blau
     danger: '#ef4444',  // rot
-    best: '#0800ff',    // grün
+    best: '#22c55e',    // grün
     other: '#9ca3af',   // grau
-    start: '#848484',
-    goal: '#000000'
+    start: '#3b82f6',
+    goal: '#f59e0b'
 };
 
 // ---------------------------------------------------------------
@@ -78,7 +78,7 @@ export function setFloodData(geojson) {
     // Alte Routen passen nicht mehr zu den neuen Flutdaten
     clearRoute();
     if (startMarker && goalMarkers.length) {
-        setStatus(`Flood data updated (${count} area(s)) – recalculate route.`);
+        setStatus(`Flood data updated (${count} area${count === 1 ? '' : 's'}). Recalculate the route.`, 'warn');
     }
     return count;
 }
@@ -106,7 +106,7 @@ async function loadSource(name, url, color, { optional = false } = {}) {
             console.info(`${name} nicht verfügbar (${err.message}) – wird übersprungen.`);
         } else {
             console.error(`${name} konnte nicht geladen werden:`, err);
-            setStatus(`Could not load ${name} layer (see console).`);
+            setStatus(`Could not load the ${name} layer. Check the browser console.`, 'error');
         }
     }
 }
@@ -179,7 +179,7 @@ function allBlockingPolygons() {
 
 function updateBlockedInfo() {
     const n = allBlockingPolygons().length;
-    setStatus(n ? `${n} blocked area(s) loaded.` : 'No flood data yet – submit a view first.');
+    setStatus(n ? `${n} blocked area${n === 1 ? '' : 's'} will be avoided.` : 'No flood data yet. Run a simulation first.');
 }
 
 // Grobe Prüfung: GeoJSON muss lng/lat in Grad sein
@@ -206,8 +206,8 @@ function setMode(next) {
     map.getContainer().style.cursor = next ? 'crosshair' : '';
     el('btn-start').classList.toggle('active', next === 'start');
     el('btn-goal').classList.toggle('active', next === 'goal');
-    if (next === 'start') setStatus('Click on the map to set the start.');
-    if (next === 'goal') setStatus('Click on the map to add a destination.');
+    if (next === 'start') setStatus('Click the map to place the start point.', 'active');
+    if (next === 'goal') setStatus('Click the map to add a destination.', 'active');
 }
 
 function setStart(latlng) {
@@ -242,12 +242,12 @@ function addGoal(latlng) {
 // ---------------------------------------------------------------
 async function calculateRoutes() {
     if (!startMarker || goalMarkers.length === 0) {
-        setStatus('Set a start and at least one destination first.');
+        setStatus('Place a start point and at least one destination.', 'warn');
         return;
     }
 
     clearRoute();
-    setStatus('Calculating routes…');
+    setStatus('Calculating routes…', 'active');
     el('btn-route').disabled = true;
 
     const profile = el('profile').value;
@@ -299,14 +299,18 @@ function showResults(results) {
     }
 
     el('route-results').innerHTML = results.map(r => {
-        if (r.error) return `<li class="route-item route-fail">Destination ${r.nr}: no safe route</li>`;
-        const km = (r.summary.distance / 1000).toFixed(2);
-        const min = Math.round(r.summary.duration / 60);
-        const cls = r === best ? 'route-item route-best' : 'route-item';
-        return `<li class="${cls}">Destination ${r.nr}: ${km} km · ${min} min${r === best ? ' ✓' : ''}</li>`;
+        if (r.error) {
+            return `<li class="route-item route-fail"><span class="r-name">Destination ${r.nr}</span>` +
+                   `<span class="r-meta">No safe route</span></li>`;
+        }
+        const km = (r.summary.distance / 1000).toFixed(1);
+        const isBest = r === best;
+        return `<li class="route-item${isBest ? ' route-best' : ''}"><span class="r-name">Destination ${r.nr}</span>` +
+               `<span class="r-meta">${km} km · ${formatDuration(r.summary.duration)}</span>` +
+               (isBest ? '<span class="badge">Fastest</span>' : '') + '</li>';
     }).join('');
 
-    setStatus(best ? `Best route: destination ${best.nr}` : 'No safe route found to any destination.');
+    setStatus(best ? `Fastest safe route: destination ${best.nr}.` : 'No safe route found. All destinations are cut off by blocked areas.', best ? 'ok' : 'error');
 }
 
 // ---------------------------------------------------------------
@@ -337,15 +341,25 @@ function clearGoals() {
 // ---------------------------------------------------------------
 // Hilfsfunktionen
 // ---------------------------------------------------------------
-function setStatus(text) {
-    el('route-status').textContent = text;
+// kind: '' | 'active' | 'ok' | 'warn' | 'error' → Farbe/Symbol per CSS
+function setStatus(text, kind = '') {
+    const box = el('route-status');
+    box.textContent = text;
+    box.dataset.kind = kind;
+}
+
+// 3125 s → "52 min", 6240 s → "1 h 44 min"
+function formatDuration(seconds) {
+    const min = Math.round(seconds / 60);
+    if (min < 60) return `${min} min`;
+    return `${Math.floor(min / 60)} h ${min % 60} min`;
 }
 
 // Liegt Start/Ziel in einer Sperrfläche? Dann findet ORS keine Route.
 function warnIfBlocked(latlng, name) {
     const p = [latlng.lng, latlng.lat];
     if (allBlockingPolygons().some(poly => pointInPolygon(p, poly))) {
-        setStatus(`Warning: ${name} is inside a blocked area!`);
+        setStatus(`${name} is inside a blocked area. Move it to dry ground.`, 'error');
     }
 }
 
