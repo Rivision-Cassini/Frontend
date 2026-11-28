@@ -60,7 +60,7 @@ themeBtn.addEventListener('click', () => {
 
 zeigeTheme();
 
-// Routing, Flood-Layer und Danger zones (siehe routing.js)
+// Routing und Flood-Layer (siehe routing.js)
 initRouting(map);
 initRoads(map);   // überflutete Straßen (siehe roads.js)
 

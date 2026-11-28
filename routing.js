@@ -9,12 +9,8 @@ import L from 'leaflet';
 // '/ors' leitet Vite an http://localhost:8080 weiter (vite.config.js)
 const ORS_URL = '/ors/v2/directions';
 
-// Gefahrenzonen aus dem Backend (darf vorerst fehlen)
-const HAZARD_URL = '/api/hazards';
-
 const COLORS = {
     flood: '#3b82f6',   // blau
-    danger: '#ef4444',  // rot
     best: '#22c55e',    // grün
     other: '#9ca3af',   // grau
     start: '#3b82f6',
@@ -31,8 +27,7 @@ const goalMarkers = [];
 let routeCalculated = false;     // wurde für die aktuellen Punkte schon gerechnet?
 
 const sources = {
-    flood:  { layer: null, polygons: [] },
-    danger: { layer: null, polygons: [] }
+    flood:  { layer: null, polygons: [] }
 };
 
 const routeLayer = L.layerGroup();
@@ -53,7 +48,6 @@ export function initRouting(leafletMap) {
 
     // Layer-Checkboxen (nur Anzeige – gesperrt bleibt gesperrt)
     bindToggle('toggle-flood',  () => sources.flood.layer);
-    bindToggle('toggle-danger', () => sources.danger.layer);
     bindToggle('toggle-route',  () => routeLayer);
 
     map.on('click', e => {
@@ -63,8 +57,7 @@ export function initRouting(leafletMap) {
     });
 
     // Flood kommt NICHT beim Start, sondern als Antwort auf "Submit view"
-    // (siehe setFloodData). Danger zones darf fehlen.
-    loadSource('danger', HAZARD_URL, COLORS.danger, { optional: true });
+    // (siehe setFloodData).
     updateBlockedInfo();
 }
 
@@ -94,23 +87,6 @@ function bindToggle(id, getLayer) {
 }
 
 // ---------------------------------------------------------------
-// GeoJSON laden → Layer anzeigen + Sperrpolygone sammeln
-// ---------------------------------------------------------------
-async function loadSource(name, url, color, { optional = false } = {}) {
-    try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        applySource(name, await res.json(), color);
-    } catch (err) {
-        if (optional) {
-            console.info(`${name} nicht verfügbar (${err.message}) – wird übersprungen.`);
-        } else {
-            console.error(`${name} konnte nicht geladen werden:`, err);
-            setStatus(`Could not load the ${name} layer. Check the browser console.`, 'error');
-        }
-    }
-}
-
 // GeoJSON anzeigen und Sperrpolygone übernehmen (ersetzt vorherige Daten)
 function applySource(name, geojson, color) {
     if (!looksLikeWgs84(geojson)) {
@@ -143,7 +119,7 @@ function applySource(name, geojson, color) {
     });
 
     sources[name].layer = layer;
-    const box = el(name === 'flood' ? 'toggle-flood' : 'toggle-danger');
+    const box = el(`toggle-${name}`);
     if (!box || box.checked) layer.addTo(map);
 
     console.log(`${name}: ${polygons.length} Sperrpolygon(e) geladen.`);
@@ -174,7 +150,7 @@ function collectBlockingPolygons(geojson) {
 }
 
 function allBlockingPolygons() {
-    return [...sources.flood.polygons, ...sources.danger.polygons];
+    return [...sources.flood.polygons];
 }
 
 function updateBlockedInfo() {

@@ -439,7 +439,6 @@ body {
 .layer-toggle input[type="checkbox"]:checked::before { transform: translateX(13px); }
 
 #toggle-flood:checked  { background: var(--flood); }
-#toggle-danger:checked { background: var(--danger); }
 #toggle-route:checked  { background: var(--route); }
 #toggle-roads:checked  { background: var(--roads); }
 
