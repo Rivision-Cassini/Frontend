@@ -99,6 +99,63 @@ body {
     min-height: 1em;             /* Platz bleibt reserviert, nichts springt */
 }
 
+/* ---------- NEU: Routing ---------- */
+#sidebar .section-title {
+    margin: 20px 0 10px 0;
+}
+
+#profile {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #000;
+    color: #fff;
+    font-size: 14px;
+}
+
+.route-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.route-buttons button {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.route-buttons button:hover    { background: #1a1a1a; }
+.route-buttons button.active   { border-color: #3b82f6; background: #0b1a33; }  /* Klickmodus aktiv */
+.route-buttons button.primary  { grid-column: 1 / -1; border-color: #22c55e; }
+.route-buttons button:disabled { opacity: 0.5; cursor: wait; }
+
+#route-status {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #aaa;
+    min-height: 1em;
+}
+
+#route-results {
+    list-style: none;
+    margin: 8px 0 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.route-item { padding: 6px 10px; border: 1px solid #333; border-radius: 6px; }
+.route-best { border-color: #22c55e; color: #22c55e; }
+.route-fail { border-color: #ef4444; color: #ef4444; }
+
 /* Name ganz unten links in der Leiste */
 #brand {
     margin-top: auto;            /* schiebt den Namen ans untere Ende der Leiste */

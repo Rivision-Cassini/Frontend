@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import parseGeoraster from 'georaster';
 import GeoRasterLayer from 'georaster-layer-for-leaflet';
 import './style.css';
+import { initRouting, setFloodData } from './routing.js';
 
 // ---------------------------------------------------------------
 // Karte: startet direkt über dem Testbild (Sentinel-2-Kachel 36QWD, Sudan)
@@ -30,6 +31,9 @@ L.control.scale({
 }).addTo(map);
 
 const infoBox = document.getElementById('info-box');
+
+// Routing, Flood-Layer und Danger zones (siehe routing.js)
+initRouting(map);
 
 // ---------------------------------------------------------------
 // Test-COG: Sentinel-2 True-Color-Bild (Element84 / AWS Open Data)
@@ -88,10 +92,13 @@ parseGeoraster(COG_URL)
     });
 
 // ---------------------------------------------------------------
-// NEU: Button "Submit view" – schickt den sichtbaren Ausschnitt ans Backend
+// Button "Submit view":
+// 1. schickt den sichtbaren Ausschnitt ans Backend
+// 2. das Backend simuliert die Flut
+// 3. die Antwort (GeoJSON) wird zum Flood-Layer und zur Sperrfläche fürs Routing
 // '/api' wird von Vite an dein Backend weitergeleitet (vite.config.js)
 // ---------------------------------------------------------------
-const VIEWPORT_URL = '/api/simulations';
+const VIEWPORT_URL = '/api/simulation';
 
 const submitBtn = document.getElementById('btn-submit-view');
 const submitStatus = document.getElementById('submit-status');
@@ -107,7 +114,7 @@ submitBtn.addEventListener('click', async () => {
     };
 
     submitBtn.disabled = true;
-    submitStatus.textContent = 'Sending…';
+    submitStatus.textContent = 'Running simulation…';
 
     try {
         const res = await fetch(VIEWPORT_URL, {
@@ -117,11 +124,17 @@ submitBtn.addEventListener('click', async () => {
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
 
-        console.log('Ausschnitt gesendet:', payload);
-        submitStatus.textContent = 'View sent ✓';
+        const data = await res.json();
+        if (data?.type !== 'FeatureCollection' && data?.type !== 'Feature') {
+            throw new Error('Response is not GeoJSON');
+        }
+
+        const count = setFloodData(data);
+        console.log('Flutdaten empfangen:', count, 'Fläche(n)', data);
+        submitStatus.textContent = `Flood data received ✓ (${count} area(s))`;
     } catch (err) {
-        console.error('Senden fehlgeschlagen:', err);
-        submitStatus.textContent = 'Error sending view (see console)';
+        console.error('Simulation fehlgeschlagen:', err);
+        submitStatus.textContent = `Error: ${err.message}`;
     } finally {
         submitBtn.disabled = false;
     }

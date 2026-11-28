@@ -14,24 +14,23 @@
             <h2>Layers</h2>
 
             <ul id="layer-list">
-                <!-- Platzhalter: später per JavaScript erzeugen -->
                 <li class="layer-item">
                     <label class="layer-toggle">
-                        <input type="checkbox" checked>
+                        <input type="checkbox" id="toggle-flood" checked>
                         <span class="layer-name">Flood</span>
                     </label>
                 </li>
 
                 <li class="layer-item">
                     <label class="layer-toggle">
-                        <input type="checkbox">
+                        <input type="checkbox" id="toggle-danger" checked>
                         <span class="layer-name">Danger zones</span>
                     </label>
                 </li>
 
                 <li class="layer-item">
                     <label class="layer-toggle">
-                        <input type="checkbox">
+                        <input type="checkbox" id="toggle-route" checked>
                         <span class="layer-name">Emergency route</span>
                     </label>
                 </li>
@@ -40,6 +39,24 @@
             <!-- Kartenausschnitt ans Backend senden -->
             <button id="btn-submit-view" type="button">Submit view</button>
             <div id="submit-status"></div>
+
+            <!-- ========== Routing ========== -->
+            <h2 class="section-title">Route</h2>
+
+            <select id="profile">
+                <option value="foot-walking">Walking</option>
+                <option value="driving-car">Driving</option>
+            </select>
+
+            <div class="route-buttons">
+                <button id="btn-start" type="button">Set start</button>
+                <button id="btn-goal" type="button">+ Destination</button>
+                <button id="btn-route" type="button" class="primary">Calculate route</button>
+                <button id="btn-reset" type="button">Reset</button>
+            </div>
+
+            <div id="route-status"></div>
+            <ul id="route-results"></ul>
 
             <!--Branding-->
             <div id="brand">RIVISION</div>
