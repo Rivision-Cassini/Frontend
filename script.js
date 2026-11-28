@@ -32,6 +32,26 @@ L.control.scale({
 
 const infoBox = document.getElementById('info-box');
 
+// ---------------------------------------------------------------
+// Light / Dark Mode umschalten
+// (Startwert setzt das kleine Skript im <head> der index.html)
+// ---------------------------------------------------------------
+const themeBtn = document.getElementById('theme-toggle');
+
+function zeigeTheme() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
+}
+
+themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    zeigeTheme();
+});
+
+zeigeTheme();
+
 // Routing, Flood-Layer und Danger zones (siehe routing.js)
 initRouting(map);
 
@@ -98,7 +118,7 @@ parseGeoraster(COG_URL)
 // 3. die Antwort (GeoJSON) wird zum Flood-Layer und zur Sperrfläche fürs Routing
 // '/api' wird von Vite an dein Backend weitergeleitet (vite.config.js)
 // ---------------------------------------------------------------
-const VIEWPORT_URL = '/api/simulation';
+const VIEWPORT_URL = '/api/viewport';
 
 const submitBtn = document.getElementById('btn-submit-view');
 const submitStatus = document.getElementById('submit-status');

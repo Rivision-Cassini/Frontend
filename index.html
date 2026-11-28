@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Satellite Map (COG)</title>
+
+    <!-- Theme sofort setzen, damit beim Laden nichts aufblitzt -->
+    <script>
+        try {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        } catch (e) {}
+    </script>
 </head>
 <body>
 
@@ -58,8 +67,11 @@
             <div id="route-status"></div>
             <ul id="route-results"></ul>
 
-            <!--Branding-->
-            <div id="brand">RIVISION</div>
+            <!-- Branding + Light/Dark-Umschalter -->
+            <div id="sidebar-footer">
+                <div id="brand">RIVISION</div>
+                <button id="theme-toggle" type="button">Dark mode</button>
+            </div>
         </aside>
 
         <!-- Map -->
