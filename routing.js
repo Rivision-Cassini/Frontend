@@ -13,9 +13,9 @@ const ORS_URL = '/ors/v2/directions';
 const HAZARD_URL = '/flood_extent.geojson';
 
 const COLORS = {
-    flood: '#3b82f6',   // blau
+    flood: '#7caeff',   // blau
     danger: '#ef4444',  // rot
-    best: '#22c55e',    // grün
+    best: '#0800ff',    // grün
     other: '#9ca3af',   // grau
     start: '#848484',
     goal: '#000000'

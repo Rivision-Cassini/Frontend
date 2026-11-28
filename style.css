@@ -1,58 +1,65 @@
 /* ===============================================================
    RIVISION – Stylesheet (Light + Dark Mode)
-   Ruhig, ein Blau als einzige Akzentfarbe.
+   Sachliches Einsatz-Werkzeug: klare Abschnitte, kompakte
+   Bedienelemente, ein Blau als einzige Akzentfarbe.
    Dark Mode: <html data-theme="dark">, umgeschaltet in script.js
    =============================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap');
 
 /* ---------- Farben & Maße ---------- */
 /* Light Mode (Standard) */
 :root {
-    --paper:    #F5F8FB;   /* Seitenleiste */
-    --surface:  #FFFFFF;   /* Flächen */
-    --line:     #DDE5ED;   /* Linien, Ränder */
-    --line-hover:#B9C8D6;
-    --ink:      #12304A;   /* Text */
-    --ink-dim:  #607689;   /* Nebentext */
-    --blue:     #3D8EF0;   /* Akzent: Hauptaktion, Fokus, aktiv */
-    --blue-hover:#2F7FE0;
-    --blue-soft:#EAF3FE;   /* zarter Blau-Hintergrund */
-    --on-blue:  #FFFFFF;   /* Schrift auf blauem Button */
-    --fail:     #B42318;
-    --map-bg:   #EAF0F5;   /* Kartenhintergrund, solange Kacheln laden */
-    --info-bg:  rgba(255, 255, 255, 0.92);
-    --knob-shadow: 0 1px 2px rgba(18, 48, 74, 0.25);
+    --bg:         #F4F6F8;   /* Seitenleiste */
+    --surface:    #FFFFFF;   /* Flächen, Eingabefelder */
+    --surface-2:  #EEF2F5;   /* Hover, gedrückt */
+    --line:       #DCE2E8;   /* Linien, Ränder */
+    --line-strong:#C3CDD6;
+    --ink:        #13283B;   /* Text */
+    --ink-dim:    #5C6F80;   /* Nebentext */
+    --blue:       #2F80ED;   /* Akzent: Hauptaktion, Fokus, aktiv */
+    --blue-hover: #2370D8;
+    --blue-soft:  #EAF2FD;
+    --on-blue:    #FFFFFF;
+    --fail:       #B42318;
+    --map-bg:     #E8EDF1;
+    --panel-bg:   rgba(255, 255, 255, 0.96);
+    --shadow:     0 1px 2px rgba(19, 40, 59, 0.08), 0 2px 8px rgba(19, 40, 59, 0.06);
+    --knob-shadow:0 1px 2px rgba(19, 40, 59, 0.3);
 
     /* identisch mit den Layerfarben in routing.js */
     --flood:  #3b82f6;
     --danger: #ef4444;
     --route:  #22c55e;
 
-    --font-body:  'Barlow', system-ui, sans-serif;
-    --font-label: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+    --font-ui:    'IBM Plex Sans', system-ui, sans-serif;
+    --font-brand: 'Barlow Semi Condensed', 'IBM Plex Sans', sans-serif;
 
-    --radius: 8px;
+    --radius:   6px;
+    --radius-lg:8px;
+    --control-h:36px;
 
     color-scheme: light;
 }
 
-/* Dark Mode – wird über <html data-theme="dark"> aktiviert */
+/* Dark Mode */
 :root[data-theme="dark"] {
-    --paper:    #0F1E2C;
-    --surface:  #152A3C;
-    --line:     #24405A;
-    --line-hover:#34587A;
-    --ink:      #DCE7F0;
-    --ink-dim:  #8AA3B5;
-    --blue:     #5AA2F5;
-    --blue-hover:#77B3F8;
-    --blue-soft:rgba(90, 162, 245, 0.14);
-    --on-blue:  #0B1B2A;
-    --fail:     #FCA5A5;
-    --map-bg:   #1B2F3D;
-    --info-bg:  rgba(21, 42, 60, 0.92);
-    --knob-shadow: none;
+    --bg:         #0E1A25;
+    --surface:    #142433;
+    --surface-2:  #1B2F41;
+    --line:       #22384B;
+    --line-strong:#30495F;
+    --ink:        #DFE7EE;
+    --ink-dim:    #8DA0B1;
+    --blue:       #4C95F0;
+    --blue-hover: #67A6F3;
+    --blue-soft:  rgba(76, 149, 240, 0.14);
+    --on-blue:    #08131D;
+    --fail:       #F29B9B;
+    --map-bg:     #18293A;
+    --panel-bg:   rgba(20, 36, 51, 0.96);
+    --shadow:     0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+    --knob-shadow:none;
 
     color-scheme: dark;
 }
@@ -62,11 +69,12 @@
 
 body {
     margin: 0;
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.4;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.45;
     color: var(--ink);
-    background: var(--paper);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
 }
 
 #app {
@@ -76,28 +84,84 @@ body {
 
 /* ---------- Seitenleiste ---------- */
 #sidebar {
-    width: 300px;
+    width: 288px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    padding: 24px 20px 18px;
-    background: var(--paper);
+    padding: 0 16px 16px;
+    background: var(--bg);
     color: var(--ink);
     border-right: 1px solid var(--line);
     overflow-y: auto;
 }
 
+/* Abschnittsüberschriften ("Layers", "Route") */
 #sidebar h2 {
-    margin: 0 0 12px;
-    font-family: var(--font-label);
-    font-size: 19px;
+    margin: 20px 0 8px;
+    font-size: 13px;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--ink-dim);
 }
 
 #sidebar .section-title {
-    margin-top: 30px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
 }
+
+/* ---------- Kopfzeile: Logo + Theme-Umschalter ----------
+   Steht im HTML am Ende der Leiste, wird per order nach oben geholt. */
+#sidebar-footer {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+}
+
+#brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ink);
+}
+
+.brand-mark {
+    flex-shrink: 0;
+    width: 10px;
+    height: 24px;
+}
+
+.brand-water { fill: var(--blue); }
+
+.brand-name {
+    font-family: var(--font-brand);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1;
+}
+
+#theme-toggle {
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink-dim);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#theme-toggle:hover { color: var(--ink); border-color: var(--line-strong); }
 
 /* ---------- Layer-Liste ---------- */
 #layer-list {
@@ -105,39 +169,39 @@ body {
     margin: 0;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background: var(--surface);
     overflow: hidden;
 }
 
-.layer-item + .layer-item {
-    border-top: 1px solid var(--line);
-}
+.layer-item + .layer-item { border-top: 1px solid var(--line); }
+.layer-item:hover { background: var(--surface-2); }
 
 .layer-toggle {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 11px 14px;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 12px;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .layer-name { flex: 1; }
 
-/* Checkbox → kleiner Schalter, rechts */
+/* Checkbox → Schalter, rechts in der Zeile */
 .layer-toggle input[type="checkbox"] {
     order: 1;
     appearance: none;
     position: relative;
     flex-shrink: 0;
-    width: 32px;
-    height: 18px;
+    width: 30px;
+    height: 17px;
     margin: 0;
     border-radius: 999px;
-    background: var(--line);
+    background: var(--line-strong);
     cursor: pointer;
-    transition: background 0.18s;
+    transition: background 0.15s;
 }
 
 .layer-toggle input[type="checkbox"]::before {
@@ -145,83 +209,91 @@ body {
     position: absolute;
     top: 2px;
     left: 2px;
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     background: #fff;
     box-shadow: var(--knob-shadow);
-    transition: transform 0.18s;
+    transition: transform 0.15s;
 }
 
-.layer-toggle input[type="checkbox"]:checked::before {
-    transform: translateX(14px);
-}
+.layer-toggle input[type="checkbox"]:checked::before { transform: translateX(13px); }
 
-/* Schalter in der Kartenfarbe der Ebene */
+/* Schalter in der Kartenfarbe der Ebene = Legende */
 #toggle-flood:checked  { background: var(--flood); }
 #toggle-danger:checked { background: var(--danger); }
 #toggle-route:checked  { background: var(--route); }
 
-/* ---------- Hauptaktion: "Submit view" ---------- */
-#btn-submit-view {
-    margin-top: 14px;
-    padding: 12px 16px;
-    border: none;
+/* ---------- Buttons (gemeinsame Basis) ---------- */
+#btn-submit-view,
+.route-buttons button {
+    height: var(--control-h);
+    padding: 0 12px;
     border-radius: var(--radius);
-    background: var(--blue);
-    color: var(--on-blue);
-    font-family: var(--font-label);
-    font-size: 16px;
-    font-weight: 600;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
 }
 
-#btn-submit-view:hover    { background: var(--blue-hover); }
-#btn-submit-view:disabled { opacity: 0.6; cursor: wait; }
+/* Hauptaktion */
+#btn-submit-view {
+    margin-top: 12px;
+    border: 1px solid var(--blue);
+    background: var(--blue);
+    color: var(--on-blue);
+    font-weight: 600;
+}
+
+#btn-submit-view:hover    { background: var(--blue-hover); border-color: var(--blue-hover); }
+#btn-submit-view:disabled { opacity: 0.6; cursor: progress; }
 
 #submit-status,
 #route-status {
     margin-top: 8px;
-    min-height: 1.2em;
-    font-size: 13px;
+    min-height: 1.3em;
+    font-size: 12.5px;
     color: var(--ink-dim);
 }
 
 /* ---------- Routing ---------- */
 #profile {
     width: 100%;
-    padding: 10px 12px;
+    height: var(--control-h);
+    padding: 0 32px 0 10px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--surface);
+    background-color: var(--surface);
     color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 15px;
+    font-family: var(--font-ui);
+    font-size: 14px;
     cursor: pointer;
+    appearance: none;
+    /* eigener Pfeil, passt in beiden Modi */
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-dim) 50%),
+                      linear-gradient(135deg, var(--ink-dim) 50%, transparent 50%);
+    background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
 }
+
+#profile:hover { border-color: var(--line-strong); }
 
 .route-buttons {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 .route-buttons button {
-    padding: 10px 8px;
     border: 1px solid var(--line);
-    border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
-    font-family: var(--font-label);
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
 }
 
-.route-buttons button:hover { border-color: var(--line-hover); }
+.route-buttons button:hover { border-color: var(--line-strong); background: var(--surface-2); }
 
 /* Klickmodus aktiv: Karte wartet auf einen Klick */
 .route-buttons button.active {
@@ -230,7 +302,7 @@ body {
     color: var(--blue);
 }
 
-/* "Calculate route" */
+/* "Calculate route": zweitwichtigste Aktion */
 .route-buttons button.primary {
     grid-column: 1 / -1;
     border-color: var(--blue);
@@ -239,74 +311,60 @@ body {
 }
 
 .route-buttons button.primary:hover { background: var(--blue-soft); }
-.route-buttons button:disabled      { opacity: 0.5; cursor: wait; }
+.route-buttons button:disabled      { opacity: 0.5; cursor: progress; }
 
-/* "Reset" als reiner Textlink */
+/* "Reset" als Text-Button */
 #btn-reset {
     grid-column: 1 / -1;
+    height: 30px;
     border-color: transparent;
     background: transparent;
     color: var(--ink-dim);
+    font-size: 13px;
 }
 
-#btn-reset:hover { color: var(--ink); }
+#btn-reset:hover { color: var(--ink); background: var(--surface-2); }
 
 /* ---------- Ergebnisse ---------- */
 #route-results {
     list-style: none;
-    margin: 8px 0 0;
+    margin: 4px 0 0;
     padding: 0;
-    font-size: 14px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    font-size: 13px;
     font-variant-numeric: tabular-nums;
 }
 
+#route-results:not(:empty) {
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
 .route-item {
-    padding: 8px 0 8px 12px;
-    border-left: 2px solid var(--line);
-    color: var(--ink-dim);
-}
-
-.route-best {
-    border-left-color: var(--route);
-    color: var(--ink);
-    font-weight: 600;
-}
-
-.route-fail {
-    border-left-color: var(--danger);
-    color: var(--fail);
-}
-
-/* ---------- Fußzeile: Branding + Theme-Umschalter ---------- */
-#sidebar-footer {
-    margin-top: auto;            /* schiebt die Zeile ans untere Ende */
-    padding-top: 24px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-}
-
-#theme-toggle {
-    padding: 6px 10px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
+    gap: 8px;
+    padding: 9px 12px;
     color: var(--ink-dim);
-    font-family: var(--font-label);
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
 }
 
-#theme-toggle:hover { color: var(--ink); border-color: var(--line-hover); }
+.route-item + .route-item { border-top: 1px solid var(--line); }
 
-#brand {
-    font-family: var(--font-label);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    color: var(--blue);
+/* Farbpunkt = Linienfarbe auf der Karte */
+.route-item::before {
+    content: '';
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9ca3af;
 }
+
+.route-best         { color: var(--ink); font-weight: 600; }
+.route-best::before { background: var(--route); }
+.route-fail         { color: var(--fail); }
+.route-fail::before { background: var(--danger); }
 
 /* ---------- Karte ---------- */
 #map-container {
@@ -320,74 +378,83 @@ body {
     background: var(--map-bg);
 }
 
+/* Info-Box als Panel */
 #info-box {
     position: absolute;
     top: 12px;
     right: 12px;
     z-index: 1000;
-    padding: 10px 14px;
+    padding: 8px 12px;
     border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--info-bg);
+    border-radius: var(--radius-lg);
+    background: var(--panel-bg);
+    box-shadow: var(--shadow);
     color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 12px;
+    line-height: 1.6;
     font-variant-numeric: tabular-nums;
     white-space: pre-line;
 }
 
 /* ---------- Leaflet anpassen ---------- */
-.leaflet-container { font-family: var(--font-body); }
+.leaflet-container { font-family: var(--font-ui); }
 
 .leaflet-bar {
     border: 1px solid var(--line) !important;
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg) !important;
     overflow: hidden;
-    box-shadow: none !important;
+    box-shadow: var(--shadow) !important;
 }
 
 .leaflet-bar a,
 .leaflet-bar a:hover {
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
     background-color: var(--surface);
     color: var(--ink);
     border-bottom-color: var(--line);
 }
 
-.leaflet-bar a:hover { background-color: var(--blue-soft); color: var(--blue); }
+.leaflet-bar a:hover { background-color: var(--surface-2); }
 
 .leaflet-bar a.leaflet-disabled {
     background-color: var(--surface);
-    color: var(--line);
+    color: var(--line-strong);
 }
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
     background: var(--surface);
     color: var(--ink);
+    box-shadow: var(--shadow);
 }
 
-.leaflet-popup-content-wrapper { border-radius: var(--radius); }
+.leaflet-popup-content-wrapper { border-radius: var(--radius-lg); }
+.leaflet-popup-content { margin: 12px 14px; font-size: 13px; line-height: 1.5; }
 .leaflet-container a.leaflet-popup-close-button { color: var(--ink-dim); }
-.leaflet-popup-content { font-size: 14px; line-height: 1.5; }
 
 .leaflet-tooltip {
     background: var(--surface);
     border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     color: var(--ink);
-    font-family: var(--font-label);
+    font-size: 12px;
     font-weight: 500;
 }
 
 .leaflet-control-scale-line {
-    background: var(--info-bg);
+    background: var(--panel-bg);
     color: var(--ink);
     border-color: var(--ink-dim);
+    font-size: 11px;
 }
 
 .leaflet-control-attribution {
-    background: var(--info-bg) !important;
+    background: var(--panel-bg) !important;
     color: var(--ink-dim);
+    font-size: 11px;
 }
 
 .leaflet-control-attribution a { color: var(--blue); }
@@ -398,13 +465,13 @@ body {
     outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before { transition: none !important; }
+/* sanfter Wechsel zwischen Light und Dark */
+#sidebar, #sidebar-footer, #layer-list, .route-buttons button, #profile, #info-box, #route-results {
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
-/* sanfter Wechsel zwischen Light und Dark */
-#sidebar, .layer-item, #layer-list, .route-buttons button, #profile, #info-box {
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+@media (prefers-reduced-motion: reduce) {
+    *, *::before { transition: none !important; }
 }
 
 /* Schmale Bildschirme: Leiste oben, Karte darunter */
@@ -413,10 +480,8 @@ body {
 
     #sidebar {
         width: 100%;
-        max-height: 48vh;
+        max-height: 50vh;
         border-right: none;
         border-bottom: 1px solid var(--line);
     }
-
-    #sidebar-footer { padding-top: 16px; }
 }
