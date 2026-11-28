@@ -1,28 +1,20 @@
-/* ===============================================================
-   RIVISION – Stylesheet (Light + Dark Mode)
-   Einsatz-Werkzeug: Arbeitsablauf in Schritten, gedämpfte Karte,
-   ein Blau als einzige Akzentfarbe.
-   Dark Mode: <html data-theme="dark">, umgeschaltet in script.js
-   =============================================================== */
 
-/* Schriften lokal aus node_modules (npm-Pakete von Fontsource),
-   Vite bündelt sie mit – keine Verbindung zu Google */
 @import '@fontsource/ibm-plex-sans/400.css';
 @import '@fontsource/ibm-plex-sans/500.css';
 @import '@fontsource/ibm-plex-sans/600.css';
 @import '@fontsource/barlow-semi-condensed/600.css';
 
-/* ---------- Farben & Maße ---------- */
+/* colors and measurements */
 :root {
-    --bg:          #F4F6F8;   /* Seitenleiste */
-    --surface:     #FFFFFF;   /* Flächen, Eingabefelder */
-    --surface-2:   #EEF2F5;   /* Hover */
+    --bg:          #F4F6F8;   
+    --surface:     #FFFFFF;   
+    --surface-2:   #EEF2F5;   
     --line:        #DCE2E8;
     --line-strong: #C3CDD6;
-    --ink:         #13283B;   /* Text */
-    --ink-dim:     #5C6F80;   /* Nebentext */
-    --ink-faint:   #8394A3;   /* Fußzeile */
-    --blue:        #2F80ED;   /* Akzent */
+    --ink:         #13283B;   
+    --ink-dim:     #5C6F80;   
+    --ink-faint:   #8394A3;   
+    --blue:        #2F80ED;   
     --blue-hover:  #2370D8;
     --blue-soft:   #EAF2FD;
     --on-blue:     #FFFFFF;
@@ -34,11 +26,11 @@
     --shadow:      0 1px 2px rgba(19, 40, 59, 0.08), 0 2px 8px rgba(19, 40, 59, 0.06);
     --knob-shadow: 0 1px 2px rgba(19, 40, 59, 0.3);
 
-    /* identisch mit den Layerfarben in routing.js */
+    
     --flood:  #3b82f6;
     --danger: #ef4444;
     --route:  #22c55e;
-    --roads:  #e11d48;   /* wie COLORS.impassable in roads.js */
+    --roads:  #e11d48;   
 
     --font-ui:    'IBM Plex Sans', system-ui, sans-serif;
     --font-brand: 'Barlow Semi Condensed', 'IBM Plex Sans', sans-serif;
@@ -74,7 +66,7 @@
     color-scheme: dark;
 }
 
-/* ---------- Grundlayout ---------- */
+/*  baselayout  */
 * { box-sizing: border-box; }
 
 body {
@@ -92,7 +84,7 @@ body {
     height: 100vh;
 }
 
-/* ---------- Seitenleiste ---------- */
+/*  side  */
 #sidebar {
     width: 312px;
     flex-shrink: 0;
@@ -103,10 +95,10 @@ body {
     overflow-y: auto;
 }
 
-/* Abschnitte nie zusammendrücken – lieber scrollt die Leiste */
+
 #sidebar > * { flex-shrink: 0; }
 
-/* Kopfzeile */
+
 .sb-header {
     position: sticky;
     top: 0;
@@ -138,7 +130,7 @@ body {
     line-height: 1;
 }
 
-/* Abschnitte */
+
 .panel {
     padding: 20px;
     border-bottom: 1px solid var(--line);
@@ -158,7 +150,7 @@ body {
     color: var(--ink);
 }
 
-/* Schrittnummer: der Ablauf ist wirklich eine Reihenfolge */
+
 .step {
     display: inline-flex;
     align-items: center;
@@ -195,7 +187,7 @@ body {
     color: var(--ink-faint);
 }
 
-/* ---------- Icons ---------- */
+
 .icon {
     width: 16px;
     height: 16px;
@@ -207,7 +199,7 @@ body {
     stroke-linejoin: round;
 }
 
-/* ---------- Buttons ---------- */
+/*  Buttons  */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -241,14 +233,14 @@ body {
 
 .btn-primary:hover { border-color: var(--blue-hover); background: var(--blue-hover); }
 
-/* Klickmodus aktiv: Karte wartet auf einen Klick */
+
 .btn.active {
     border-color: var(--blue);
     background: var(--blue-soft);
     color: var(--blue);
 }
 
-/* Icon-Button (Hell/Dunkel) */
+
 .icon-btn {
     display: inline-flex;
     align-items: center;
@@ -268,7 +260,6 @@ body {
 :root[data-theme="dark"] .icon-sun      { display: block; }
 :root[data-theme="dark"] .icon-moon     { display: none; }
 
-/* ---------- Statusmeldungen ---------- */
 .status {
     min-height: 1.3em;
     margin-top: 10px;
@@ -283,7 +274,7 @@ body {
 .status[data-kind="warn"]   { color: var(--warn); }
 .status[data-kind="error"]  { color: var(--fail); }
 
-/* ---------- Routing ---------- */
+
 #profile {
     width: 100%;
     height: var(--control-h);
@@ -312,7 +303,7 @@ body {
     margin: 8px 0 12px;
 }
 
-/* "Clear points": schlichter Textlink unter den Ergebnissen */
+
 .link-btn {
     display: block;
     margin-top: 10px;
@@ -329,7 +320,6 @@ body {
 
 .link-btn:hover { color: var(--ink); }
 
-/* ---------- Ergebnisse ---------- */
 #route-results {
     list-style: none;
     margin: 12px 0 0;
@@ -356,7 +346,7 @@ body {
 
 .route-item + .route-item { border-top: 1px solid var(--line); }
 
-/* Farbpunkt = Linienfarbe auf der Karte */
+
 .route-item::before {
     content: '';
     flex-shrink: 0;
@@ -383,7 +373,6 @@ body {
 .route-fail::before         { background: var(--danger); }
 .route-fail .r-meta         { color: var(--fail); }
 
-/* ---------- Kartenebenen ---------- */
 #layer-list {
     list-style: none;
     margin: 0;
@@ -408,7 +397,6 @@ body {
 
 .layer-name { flex: 1; }
 
-/* Checkbox → Schalter in der Kartenfarbe der Ebene (= Legende) */
 .layer-toggle input[type="checkbox"] {
     order: 1;
     appearance: none;
@@ -442,7 +430,7 @@ body {
 #toggle-route:checked  { background: var(--route); }
 #toggle-roads:checked  { background: var(--roads); }
 
-/* ---------- Karte ---------- */
+/*  Map  */
 #map-container {
     flex: 1;
     position: relative;
@@ -454,7 +442,7 @@ body {
     background: var(--map-bg);
 }
 
-/* Koordinaten-Statuszeile unten links */
+
 #info-box {
     position: absolute;
     left: 12px;
@@ -472,9 +460,7 @@ body {
     cursor: default;
 }
 
-/* ---------- Hintergrundkarte gedämpft ----------
-   Die OSM-Kacheln haben die Klasse "basemap" (script.js).
-   Hell: entsättigt. Dunkel: invertiert und Farbton zurückgedreht. */
+
 .basemap {
     filter: saturate(0.25) brightness(1.04) contrast(0.92);
 }
@@ -483,7 +469,6 @@ body {
     filter: invert(1) hue-rotate(180deg) saturate(0.3) brightness(0.85) contrast(0.9);
 }
 
-/* ---------- Leaflet anpassen ---------- */
 .leaflet-container { font-family: var(--font-ui); }
 
 .leaflet-bar {
@@ -542,7 +527,7 @@ body {
 
 .leaflet-control-attribution a { color: var(--blue); }
 
-/* ---------- Bedienbarkeit ---------- */
+
 :focus-visible {
     outline: 2px solid var(--blue);
     outline-offset: 2px;
@@ -556,7 +541,7 @@ body {
     *, *::before { transition: none !important; }
 }
 
-/* Schmale Bildschirme: Leiste oben, Karte darunter */
+
 @media (max-width: 720px) {
     #app { flex-direction: column; }
 

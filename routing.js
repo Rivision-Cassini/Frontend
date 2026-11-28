@@ -1,12 +1,4 @@
-// ===============================================================
-// RIVISION – Routing um Gefahrenflächen herum (openrouteservice)
-// ===============================================================
 import L from 'leaflet';
-
-// ---------------------------------------------------------------
-// Konfiguration
-// ---------------------------------------------------------------
-// '/ors' leitet Vite an http://localhost:8080 weiter (vite.config.js)
 const ORS_URL = '/ors/v2/directions';
 
 const COLORS = {
@@ -17,14 +9,12 @@ const COLORS = {
     goal: '#f59e0b'
 };
 
-// ---------------------------------------------------------------
-// Zustand
-// ---------------------------------------------------------------
+
 let map;
-let mode = null;                 // 'start' | 'goal' | null
+let mode = null;                 
 let startMarker = null;
 const goalMarkers = [];
-let routeCalculated = false;     // wurde für die aktuellen Punkte schon gerechnet?
+let routeCalculated = false;
 
 const sources = {
     flood:  { layer: null, polygons: [] }
@@ -33,9 +23,6 @@ const sources = {
 const routeLayer = L.layerGroup();
 const el = id => document.getElementById(id);
 
-// ---------------------------------------------------------------
-// Einstieg – wird von script.js mit der Karte aufgerufen
-// ---------------------------------------------------------------
 export function initRouting(leafletMap) {
     map = leafletMap;
     routeLayer.addTo(map);
@@ -46,7 +33,7 @@ export function initRouting(leafletMap) {
     el('btn-route').addEventListener('click', calculateRoutes);
     el('btn-reset').addEventListener('click', reset);
 
-    // Layer-Checkboxen (nur Anzeige – gesperrt bleibt gesperrt)
+    // Layer-Checkboxen 
     bindToggle('toggle-flood',  () => sources.flood.layer);
     bindToggle('toggle-route',  () => routeLayer);
 
@@ -56,15 +43,9 @@ export function initRouting(leafletMap) {
         setMode(null);
     });
 
-    // Flood kommt NICHT beim Start, sondern als Antwort auf "Submit view"
-    // (siehe setFloodData).
     updateBlockedInfo();
 }
 
-// ---------------------------------------------------------------
-// Flutdaten vom Backend übernehmen (Antwort auf "Submit view")
-// Gibt die Anzahl der Sperrpolygone zurück.
-// ---------------------------------------------------------------
 export function setFloodData(geojson) {
     const count = applySource('flood', geojson, COLORS.flood);
 

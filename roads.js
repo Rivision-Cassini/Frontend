@@ -1,15 +1,9 @@
-// ===============================================================
-// RIVISION – Überflutete Straßen (eigene Ebene, nur Anzeige)
-// Linien aus dem Backend (GET /api/roads): OSM-Straßen, zugeschnitten
-// auf die nassen Abschnitte. Das Routing nutzt weiter die
-// Flutpolygone (routing.js), nicht diese Linien.
-// ===============================================================
 import L from 'leaflet';
 
-// Straßen der letzten Simulation (beim Start, darf fehlen)
+
 const ROADS_URL = '/api/roads';
 
-// Hauptstraßen sind in den OSM-Kacheln schon orange/gelb → deutlich andere Töne
+// Main roads
 const COLORS = {
     impassable: '#e11d48',   // ab 0,3 m Wasser: unpassierbar
     wet: '#fb923c'           // nass, aber noch passierbar
@@ -19,9 +13,7 @@ let map;
 let layer = null;
 const el = id => document.getElementById(id);
 
-// ---------------------------------------------------------------
-// Einstieg – wird von script.js mit der Karte aufgerufen
-// ---------------------------------------------------------------
+//entry point
 export function initRoads(leafletMap) {
     map = leafletMap;
 
@@ -39,11 +31,6 @@ export function initRoads(leafletMap) {
         console.info(`Flooded roads nicht verfügbar (${err.message}) – wird übersprungen.`));
 }
 
-// ---------------------------------------------------------------
-// Nach "Submit view": alte Straßen weg, neue aus simulation.roads_url.
-// Gibt die Zusammenfassung zurück ({flooded_km, impassable_km, ...})
-// oder null, wenn das Backend keine Straßen liefern konnte.
-// ---------------------------------------------------------------
 export async function setRoadsFromSimulation(data) {
     clearRoads();
     const sim = data?.simulation;
@@ -81,9 +68,6 @@ function clearRoads() {
     layer = null;
 }
 
-// ---------------------------------------------------------------
-// Popup: Name, Wassertiefe, ab wann gesperrt
-// ---------------------------------------------------------------
 function popup(p) {
     const title = [p.ref, p.name].filter(Boolean).join(' · ') || 'Road';
     const depth = p.max_depth_m != null ? `${Number(p.max_depth_m).toFixed(2)} m` : '–';
@@ -99,7 +83,7 @@ function duration(min) {
     return min < 120 ? `${Math.round(min)} min` : `${(min / 60).toFixed(1)} h`;
 }
 
-// Straßennamen kommen aus OpenStreetMap → nicht ungeprüft als HTML einsetzen
+
 function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c =>
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
