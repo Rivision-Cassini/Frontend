@@ -10,7 +10,7 @@ import L from 'leaflet';
 const ORS_URL = '/ors/v2/directions';
 
 // Gefahrenzonen aus dem Backend (darf vorerst fehlen)
-const HAZARD_URL = '/api/hazards';
+const HAZARD_URL = '/flood_extent.geojson';
 
 const COLORS = {
     flood: '#3b82f6',   // blau
