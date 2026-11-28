@@ -1,17 +1,16 @@
-
 /* ---------- Grundlayout ---------- */
 body {
     margin: 0;
     padding: 0;
     font-family: sans-serif;
 }
- 
+
 /* Seitenleiste links, Karte füllt den Rest */
 #app {
     display: flex;
     height: 100vh;
 }
- 
+
 /* ---------- Seitenleiste ---------- */
 #sidebar {
     width: 280px;
@@ -20,16 +19,17 @@ body {
     flex-direction: column;
     padding: 16px;
     box-sizing: border-box;
-    background: #f7f7f8;
+    background: #000000;
+    color: #fff;                 /* NEU: weiße Schrift in der ganzen Leiste */
     border-right: 1px solid #ddd;
     overflow-y: auto;
 }
- 
+
 #sidebar h2 {
     margin: 0 0 12px 0;
     font-size: 18px;
 }
- 
+
 #layer-list {
     list-style: none;
     margin: 0;
@@ -38,14 +38,14 @@ body {
     flex-direction: column;
     gap: 8px;
 }
- 
+
 .layer-item {
-    background: white;
+    background: rgb(0, 0, 0);
     border: 1px solid #ddd;
     border-radius: 8px;
     padding: 10px 12px;
 }
- 
+
 .layer-toggle {
     display: flex;
     align-items: center;
@@ -53,21 +53,22 @@ body {
     cursor: pointer;
     font-size: 14px;
 }
- 
+
 #add-layer {
     margin-top: 12px;
     padding: 10px;
     border: 1px dashed #999;
     border-radius: 8px;
     background: transparent;
+    color: inherit;              /* NEU: Buttons erben die Schriftfarbe sonst nicht */
     font-size: 14px;
     cursor: pointer;
 }
- 
+
 #add-layer:hover {
-    background: #ececee;
+    background: #1a1a1a;         /* GEÄNDERT: Schwarz auf Schwarz war nicht zu sehen */
 }
- 
+
 /* Name ganz unten links in der Leiste */
 #brand {
     margin-top: auto;      /* schiebt den Namen ans untere Ende der Leiste */
@@ -77,28 +78,48 @@ body {
     letter-spacing: 0.15em;
     color: #888;
 }
- 
+
 /* ---------- Karte ---------- */
 #map-container {
     flex: 1;
     position: relative; /* Bezugspunkt für die Info-Box */
 }
- 
+
 #map {
     width: 100%;
     height: 100%;
 }
- 
+
 #info-box {
     position: absolute;
     top: 10px;
     right: 10px;
     z-index: 1000;
-    background: white;
+    background: rgb(0, 0, 0);
+    color: #fff;                 /* NEU: weiße Schrift */
     padding: 10px 15px;
     border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 6px rgba(26, 26, 26, 0.3);
     font-size: 13px;
     font-family: monospace;
     white-space: pre-line; /* \n im Text wird zu einem Zeilenumbruch */
+}
+
+/* ---------- Leaflet: Zoom-Buttons (+/−) dunkel ---------- */
+.leaflet-bar a {
+    background-color: #000;
+    color: #fff;
+    border-bottom-color: #333;
+}
+
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+    background-color: #1a1a1a;
+    color: #fff;
+}
+
+/* ausgegraut, z. B. bei maximalem Zoom */
+.leaflet-bar a.leaflet-disabled {
+    background-color: #000;
+    color: #555;
 }
