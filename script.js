@@ -7,6 +7,7 @@ import parseGeoraster from 'georaster';
 import GeoRasterLayer from 'georaster-layer-for-leaflet';
 import './style.css';
 import { initRouting, setFloodData } from './routing.js';
+import { initRoads, setRoadsFromSimulation } from './roads.js';
 
 // ---------------------------------------------------------------
 // Startansicht: Rheinland-Pfalz (dort liegt auch dein Routing-Graph)
@@ -61,6 +62,7 @@ zeigeTheme();
 
 // Routing, Flood-Layer und Danger zones (siehe routing.js)
 initRouting(map);
+initRoads(map);   // überflutete Straßen (siehe roads.js)
 
 // ---------------------------------------------------------------
 // Test-COG: Sentinel-2 True-Color-Bild (Element84 / AWS Open Data)
@@ -163,7 +165,16 @@ submitBtn.addEventListener('click', async () => {
 
         const count = setFloodData(data);
         console.log('Flutdaten empfangen:', count, 'Fläche(n)', data);
-        submitStatus.textContent = `Simulation complete. ${count} flooded area${count === 1 ? '' : 's'} on the map.`;
+
+        // Überflutete Straßen dieser Simulation (fehlen sie, bleibt nur die Flut)
+        let roadsText = '';
+        try {
+            const s = await setRoadsFromSimulation(data);
+            if (s?.impassable_km != null) roadsText = ` ${Math.round(s.impassable_km)} km of roads impassable.`;
+        } catch (err) {
+            console.warn('Überflutete Straßen nicht geladen:', err);
+        }
+        submitStatus.textContent = `Simulation complete. ${count} flooded area${count === 1 ? '' : 's'} on the map.${roadsText}`;
         submitStatus.dataset.kind = 'ok';
     } catch (err) {
         console.error('Simulation fehlgeschlagen:', err);

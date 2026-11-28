@@ -38,6 +38,7 @@
     --flood:  #3b82f6;
     --danger: #ef4444;
     --route:  #22c55e;
+    --roads:  #e11d48;   /* wie COLORS.impassable in roads.js */
 
     --font-ui:    'IBM Plex Sans', system-ui, sans-serif;
     --font-brand: 'Barlow Semi Condensed', 'IBM Plex Sans', sans-serif;
@@ -440,6 +441,7 @@ body {
 #toggle-flood:checked  { background: var(--flood); }
 #toggle-danger:checked { background: var(--danger); }
 #toggle-route:checked  { background: var(--route); }
+#toggle-roads:checked  { background: var(--roads); }
 
 /* ---------- Karte ---------- */
 #map-container {
