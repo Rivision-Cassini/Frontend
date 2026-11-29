@@ -6,11 +6,18 @@ const ROADS_URL = '/api/roads';
 // Main roads
 const COLORS = {
     impassable: '#e11d48',   // ab 0,3 m Wasser: unpassierbar
-    wet: '#fb923c'           // nass, aber noch passierbar
+    wet: '#fb923c',          // nass, aber noch passierbar
+    cut_off: '#7c3aed'       // trocken, aber jeder Weg nach draußen ist unpassierbar
 };
+
+// properties.kind: impassable | wet | cut_off (ältere Antworten ohne kind: über impassable)
+function kindOf(p) {
+    return p.kind ?? (p.cut_off ? 'cut_off' : p.impassable ? 'impassable' : 'wet');
+}
 
 let map;
 let layer = null;
+let loadSeq = 0;              // nur die Straßen der neuesten Anfrage anzeigen
 const el = id => document.getElementById(id);
 
 //entry point
@@ -42,9 +49,11 @@ export async function setRoadsFromSimulation(data) {
 }
 
 async function loadRoads(url, summary = null) {
+    const seq = ++loadSeq;
     const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const fc = await res.json();
+    if (seq !== loadSeq) return null;                         // inzwischen neuere Anfrage
 
     clearRoads();
     if (!fc.features?.length) return null;
@@ -52,7 +61,7 @@ async function loadRoads(url, summary = null) {
     layer = L.geoJSON(fc, {
         pane: 'roads',
         style: f => ({
-            color: f.properties.impassable ? COLORS.impassable : COLORS.wet,
+            color: COLORS[kindOf(f.properties)] ?? COLORS.wet,
             weight: 3,
             opacity: 0.95
         }),
@@ -60,7 +69,8 @@ async function loadRoads(url, summary = null) {
     });
     if (el('toggle-roads')?.checked ?? true) layer.addTo(map);
 
-    return summary ?? fc.properties ?? null;
+    // Zusammenfassung: Collection-Properties, ergänzt um simulation.roads_summary
+    return { ...(fc.properties ?? {}), ...(summary ?? {}) };
 }
 
 function clearRoads() {
@@ -70,6 +80,7 @@ function clearRoads() {
 
 function popup(p) {
     const title = [p.ref, p.name].filter(Boolean).join(' · ') || 'Road';
+    if (kindOf(p) === 'cut_off') return `<b>${escapeHtml(title)}</b> – cut off (all access roads flooded)`;
     const depth = p.max_depth_m != null ? `${Number(p.max_depth_m).toFixed(2)} m` : '–';
     let when;
     if (p.impassable_from_min != null) when = `impassable after ${duration(p.impassable_from_min)}`;

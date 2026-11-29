@@ -49,11 +49,36 @@
                 </div>
                 <p class="hint">Pan and zoom the map to the area you want to analyse, then run the simulation.</p>
 
+                <!-- Szenario: wird mit der Simulation geschickt (siehe params.js) -->
+                <div class="params">
+                    <label class="param">
+                        <span class="param-head"><span>Peak discharge</span><output id="out-qpeak"></output></span>
+                        <input type="range" id="param-qpeak" min="100" max="2000" step="50" value="950">
+                    </label>
+                    <label class="param">
+                        <span class="param-head"><span>Flood wave duration</span><output id="out-width"></output></span>
+                        <input type="range" id="param-width" min="1" max="6" step="0.5" value="3">
+                    </label>
+                    <label class="param">
+                        <span class="param-head"><span>Surface roughness</span><output id="out-rough"></output></span>
+                        <input type="range" id="param-rough" min="0.7" max="1.4" step="0.05" value="1">
+                    </label>
+                </div>
+
                 <button id="btn-submit-view" class="btn btn-primary" type="button">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 3v7M9 7l3 3 3-3"/></svg>
                     Run flood simulation
                 </button>
                 <div id="submit-status" class="status"></div>
+
+                <!-- Zeitregler: erscheint nach einer Simulation (siehe timeline.js) -->
+                <div id="timeline" class="timeline" hidden>
+                    <span class="param-head"><span>Flood over time</span><output id="out-time"></output></span>
+                    <div id="timeline-row" class="timeline-row">
+                        <button id="btn-play" class="btn" type="button" aria-label="Play">▶</button>
+                        <input type="range" id="time-slider" min="0" max="0" step="1" value="0" aria-label="Time since start">
+                    </div>
+                </div>
             </section>
 
             <!-- Routing -->
@@ -101,9 +126,20 @@
                     </li>
                     <li class="layer-item">
                         <label class="layer-toggle">
+                            <input type="checkbox" id="toggle-timeline" checked>
+                            <span class="layer-name">Flood over time</span>
+                        </label>
+                    </li>
+                    <li class="layer-item">
+                        <label class="layer-toggle">
                             <input type="checkbox" id="toggle-roads" checked>
                             <span class="layer-name">Flooded roads</span>
                         </label>
+                        <div class="layer-legend">
+                            <span><i class="swatch swatch-impassable"></i>impassable</span>
+                            <span><i class="swatch swatch-wet"></i>wet</span>
+                            <span><i class="swatch swatch-cut-off"></i>cut off</span>
+                        </div>
                     </li>
                     <li class="layer-item">
                         <label class="layer-toggle">

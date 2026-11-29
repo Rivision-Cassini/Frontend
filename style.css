@@ -30,7 +30,9 @@
     --flood:  #3b82f6;
     --danger: #ef4444;
     --route:  #22c55e;
-    --roads:  #e11d48;   
+    --roads:  #e11d48;
+    --roads-wet:     #fb923c;
+    --roads-cut-off: #7c3aed;
 
     --font-ui:    'IBM Plex Sans', system-ui, sans-serif;
     --font-brand: 'Barlow Semi Condensed', 'IBM Plex Sans', sans-serif;
@@ -396,6 +398,69 @@ body {
 }
 
 .layer-name { flex: 1; }
+
+/* Szenario-Regler und Zeitregler (Schritt 1) */
+.params {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.param { display: block; }
+.param-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-dim);
+}
+.param-head output {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.params input[type="range"],
+.timeline input[type="range"] {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+.timeline { display: block; margin-top: 16px; }
+.timeline[hidden] { display: none; }
+.timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.timeline-row[hidden] { display: none; }
+#btn-play {
+    flex: none;
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+}
+#toggle-timeline:checked { background: var(--flood); }
+
+/* Legende unter einer Ebene (Flooded roads: Linienfarben) */
+.layer-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    padding: 0 12px 10px;
+    margin-top: -4px;
+    font-size: 12px;
+    color: var(--ink-dim);
+}
+.layer-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch {
+    display: inline-block;
+    width: 16px;
+    height: 3px;
+    border-radius: 2px;
+}
+.swatch-impassable { background: var(--roads); }
+.swatch-wet        { background: var(--roads-wet); }
+.swatch-cut-off    { background: var(--roads-cut-off); }
 
 .layer-toggle input[type="checkbox"] {
     order: 1;
