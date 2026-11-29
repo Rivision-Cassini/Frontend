@@ -49,7 +49,6 @@ export function initRouting(leafletMap) {
 export function setFloodData(geojson) {
     const count = applySource('flood', geojson, COLORS.flood);
 
-    // Alte Routen passen nicht mehr zu den neuen Flutdaten
     clearRoute();
     if (startMarker && goalMarkers.length) {
         setStatus(`Flood data updated (${count} area${count === 1 ? '' : 's'}). Recalculate the route.`, 'warn');
@@ -67,15 +66,12 @@ function bindToggle(id, getLayer) {
     });
 }
 
-// ---------------------------------------------------------------
-// GeoJSON anzeigen und Sperrpolygone übernehmen (ersetzt vorherige Daten)
 function applySource(name, geojson, color) {
     if (!looksLikeWgs84(geojson)) {
         console.error(`${name}: Koordinaten außerhalb von ±180/±90 – vermutlich UTM o. Ä.`);
         throw new Error(`${name}: coordinates are not WGS84 (lng/lat)`);
     }
 
-    // Alten Layer dieser Quelle entfernen
     if (sources[name].layer) map.removeLayer(sources[name].layer);
 
     const { polygons, skipped } = collectBlockingPolygons(geojson);
@@ -108,7 +104,6 @@ function applySource(name, geojson, color) {
     return polygons.length;
 }
 
-// Ohne Feld "blocking" zählt jede Fläche als Sperre (sicherer Default)
 function isBlocking(feature) {
     return feature.properties?.blocking !== false;
 }
@@ -139,7 +134,6 @@ function updateBlockedInfo() {
     setStatus(n ? `${n} blocked area${n === 1 ? '' : 's'} will be avoided.` : 'No flood data yet. Run a simulation first.');
 }
 
-// Grobe Prüfung: GeoJSON muss lng/lat in Grad sein
 function looksLikeWgs84(geojson) {
     let ok = true;
     const check = c => {
@@ -154,10 +148,6 @@ function looksLikeWgs84(geojson) {
     }
     return ok;
 }
-
-// ---------------------------------------------------------------
-// Start / Ziele setzen
-// ---------------------------------------------------------------
 function setMode(next) {
     mode = next;
     map.getContainer().style.cursor = next ? 'crosshair' : '';
@@ -168,8 +158,6 @@ function setMode(next) {
 }
 
 function setStart(latlng) {
-    // Neuer Start nach einer fertigen Route = neue Route:
-    // alte Linien, Ergebnisse und Ziele verschwinden
     if (routeCalculated) {
         clearGoals();
     }
@@ -194,9 +182,6 @@ function addGoal(latlng) {
     warnIfBlocked(latlng, `Destination ${nr}`);
 }
 
-// ---------------------------------------------------------------
-// Routing: eine Anfrage pro Ziel, die schnellste sichere Route gewinnt
-// ---------------------------------------------------------------
 async function calculateRoutes() {
     if (!startMarker || goalMarkers.length === 0) {
         setStatus('Place a start point and at least one destination.', 'warn');
@@ -270,9 +255,6 @@ function showResults(results) {
     setStatus(best ? `Fastest safe route: destination ${best.nr}.` : 'No safe route found. All destinations are cut off by blocked areas.', best ? 'ok' : 'error');
 }
 
-// ---------------------------------------------------------------
-// Zurücksetzen
-// ---------------------------------------------------------------
 function reset() {
     if (startMarker) map.removeLayer(startMarker);
     startMarker = null;
@@ -282,37 +264,30 @@ function reset() {
     updateBlockedInfo();
 }
 
-// Nur die gezeichnete Route + Ergebnisliste entfernen
 function clearRoute() {
     routeLayer.clearLayers();
     el('route-results').innerHTML = '';
     routeCalculated = false;
 }
 
-// Alle Ziel-Marker entfernen
 function clearGoals() {
     goalMarkers.forEach(m => map.removeLayer(m));
     goalMarkers.length = 0;
 }
 
-// ---------------------------------------------------------------
-// Hilfsfunktionen
-// ---------------------------------------------------------------
-// kind: '' | 'active' | 'ok' | 'warn' | 'error' → Farbe/Symbol per CSS
+
 function setStatus(text, kind = '') {
     const box = el('route-status');
     box.textContent = text;
     box.dataset.kind = kind;
 }
 
-// 3125 s → "52 min", 6240 s → "1 h 44 min"
 function formatDuration(seconds) {
     const min = Math.round(seconds / 60);
     if (min < 60) return `${min} min`;
     return `${Math.floor(min / 60)} h ${min % 60} min`;
 }
 
-// Liegt Start/Ziel in einer Sperrfläche? Dann findet ORS keine Route.
 function warnIfBlocked(latlng, name) {
     const p = [latlng.lng, latlng.lat];
     if (allBlockingPolygons().some(poly => pointInPolygon(p, poly))) {
@@ -320,8 +295,6 @@ function warnIfBlocked(latlng, name) {
     }
 }
 
-// Ray-Casting: ungerade Anzahl Randschnitte = innen.
-// poly[0] = äußerer Ring, poly[1..] = Löcher.
 function pointInPolygon([x, y], poly) {
     const inRing = ring => {
         let inside = false;

@@ -541,7 +541,6 @@ body {
     *, *::before { transition: none !important; }
 }
 
-
 @media (max-width: 720px) {
     #app { flex-direction: column; }
 

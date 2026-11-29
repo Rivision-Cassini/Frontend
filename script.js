@@ -7,7 +7,6 @@ import './style.css';
 import { initRouting, setFloodData } from './routing.js';
 import { initRoads, setRoadsFromSimulation } from './roads.js';
 
-
 const START_BOUNDS = [
     [48.96259, 6.10913],  // Südwest
     [50.95293, 8.51374]   // Nordost
@@ -133,7 +132,6 @@ submitBtn.addEventListener('click', async () => {
 
         const count = setFloodData(data);
         console.log('Flutdaten empfangen:', count, 'Fläche(n)', data);
-
     
         let roadsText = '';
         try {

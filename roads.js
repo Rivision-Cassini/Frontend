@@ -83,7 +83,6 @@ function duration(min) {
     return min < 120 ? `${Math.round(min)} min` : `${(min / 60).toFixed(1)} h`;
 }
 
-
 function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c =>
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
